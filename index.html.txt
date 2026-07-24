@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connected Vision — Consultoria de Performance Empresarial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0b1b3c;
+    --navy-2: #0f2748;
+    --teal: #1f5e6b;
+    --teal-2: #29707f;
+    --sky: #b3d0de;
+    --sky-light: #e8f1f5;
+    --brass: #c9a227;
+    --paper: #f6f8f9;
+    --ink: #0b1b3c;
+    --ink-soft: #45566b;
+    --white: #ffffff;
+    --radius: 4px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  .container{max-width:1120px; margin:0 auto; padding:0 32px;}
+  section{padding:120px 0;}
+
+  /* ===== compass mark ===== */
+  .mark{display:inline-block; position:relative;}
+  .mark svg{display:block;}
+  @keyframes sweep{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+  }
+  .mark .needle{transform-origin:50% 50%; animation:sweep 12s linear infinite;}
+  @media (prefers-reduced-motion: reduce){
+    .mark .needle{animation:none;}
+  }
+
+  /* ===== nav ===== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(11,27,60,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    max-width:1120px; margin:0 auto; padding:18px 32px;
+  }
+  .brand{display:flex; align-items:center; gap:12px; color:var(--white); font-weight:600; font-size:1.05rem;}
+  .brand .mark{width:30px; height:30px;}
+  .navlinks{display:flex; gap:36px; list-style:none;}
+  .navlinks a{
+    color:rgba(255,255,255,0.78); font-size:0.92rem; font-weight:500;
+    transition:color .2s ease;
+  }
+  .navlinks a:hover{color:var(--white);}
+  .nav-cta{
+    background:var(--brass); color:var(--navy); padding:10px 20px;
+    border-radius:var(--radius); font-weight:600; font-size:0.88rem;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .nav-cta:hover{transform:translateY(-1px); box-shadow:0 6px 18px rgba(201,162,39,0.35);}
+  .navtoggle{display:none; background:none; border:none; color:var(--white); font-size:1.6rem; cursor:pointer;}
+
+  /* ===== hero ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; align-items:center;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(31,94,107,0.55), transparent 45%),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 55%, #0a1730 100%);
+    color:var(--white);
+    padding-top:90px;
+    overflow:hidden;
+  }
+  .hero .grid-lines{
+    position:absolute; inset:0; opacity:0.08;
+    background-image:
+      linear-gradient(rgba(179,208,222,0.6) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(179,208,222,0.6) 1px, transparent 1px);
+    background-size:64px 64px;
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:64px; align-items:center;
+    max-width:1120px; margin:0 auto; padding:0 32px;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    color:var(--sky); font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase;
+    font-weight:600; margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:28px; height:1px; background:var(--brass);}
+  .hero h1{
+    font-size:clamp(2.3rem, 4.6vw, 3.6rem);
+    font-weight:700; line-height:1.08; margin-bottom:24px;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--sky);
+  }
+  .hero p.lead{
+    font-size:1.08rem; color:rgba(255,255,255,0.78); max-width:520px; margin-bottom:36px;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 28px; border-radius:var(--radius); font-weight:600; font-size:0.95rem;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    cursor:pointer; border:none;
+  }
+  .btn-primary{background:var(--brass); color:var(--navy);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(201,162,39,0.3);}
+  .btn-ghost{background:transparent; color:var(--white); border:1px solid rgba(255,255,255,0.35);}
+  .btn-ghost:hover{border-color:var(--white); background:rgba(255,255,255,0.06);}
+
+  .hero-visual{
+    position:relative; display:flex; align-items:center; justify-content:center;
+  }
+  .hero-visual .mark{width:min(320px, 80%); height:auto;}
+  .stat-chip{
+    position:absolute; background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:var(--radius); padding:14px 18px;
+    backdrop-filter:blur(6px);
+    font-size:0.8rem; color:var(--sky);
+  }
+  .stat-chip b{display:block; font-family:'Space Grotesk',sans-serif; font-size:1.3rem; color:var(--white);}
+  .chip-1{top:6%; left:-6%;}
+  .chip-2{bottom:10%; right:-8%;}
+
+  /* ===== section headers ===== */
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head .eyebrow{color:var(--teal-2);}
+  .section-head .eyebrow::before{background:var(--brass);}
+  .section-head h2{font-size:clamp(1.8rem,3.2vw,2.5rem); margin-bottom:16px; color:var(--navy);}
+  .section-head p{color:var(--ink-soft); font-size:1.05rem;}
+  .light-bg{background:var(--white);}
+
+  /* ===== about / home summary ===== */
+  .about-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;
+  }
+  .about-grid .pillars{display:flex; flex-direction:column; gap:22px;}
+  .pillar{
+    display:flex; gap:16px; padding:20px 0; border-top:1px solid #e2e8ec;
+  }
+  .pillar:first-child{border-top:none;}
+  .pillar .num{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--brass); font-size:0.95rem; min-width:28px;
+  }
+  .pillar h4{font-size:1.05rem; margin-bottom:6px;}
+  .pillar p{color:var(--ink-soft); font-size:0.95rem;}
+  .quote-block{
+    background:var(--navy); color:var(--white); padding:40px 36px;
+    border-radius:var(--radius); position:relative;
+  }
+  .quote-block::before{
+    content:"“"; font-family:'Space Grotesk',sans-serif; font-size:4rem; color:var(--brass);
+    position:absolute; top:8px; left:20px; line-height:1; opacity:0.6;
+  }
+  .quote-block p{position:relative; z-index:1; font-size:1.1rem; line-height:1.6; padding-top:20px;}
+
+  /* ===== services / etapas ===== */
+  .steps{
+    position:relative;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  .steps::before{
+    content:""; position:absolute; top:38px; left:8%; right:8%; height:1px;
+    background:repeating-linear-gradient(90deg, var(--sky) 0 8px, transparent 8px 16px);
+    z-index:0;
+  }
+  .step-card{
+    position:relative; z-index:1;
+    background:var(--white); border:1px solid #e2e8ec; border-radius:var(--radius);
+    padding:32px 26px; display:flex; flex-direction:column; gap:16px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .step-card:hover{transform:translateY(-4px); box-shadow:0 16px 34px rgba(11,27,60,0.08);}
+  .step-index{
+    width:52px; height:52px; border-radius:50%;
+    background:var(--navy); color:var(--sky);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.1rem;
+  }
+  .step-card h3{font-size:1.2rem; color:var(--navy);}
+  .step-card .tag{font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--teal-2); font-weight:600;}
+  .step-card p.desc{color:var(--ink-soft); font-size:0.92rem;}
+  .step-card .scope-title{font-size:0.8rem; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:0.05em; margin-top:6px;}
+  .step-card ul{list-style:none; display:flex; flex-direction:column; gap:8px;}
+  .step-card ul li{
+    font-size:0.88rem; color:var(--ink-soft); padding-left:16px; position:relative;
+  }
+  .step-card ul li::before{
+    content:""; position:absolute; left:0; top:9px; width:6px; height:6px; background:var(--brass); border-radius:50%;
+  }
+  .step-results{
+    margin-top:auto; padding-top:14px; border-top:1px dashed #e2e8ec;
+  }
+  .step-results span{font-size:0.78rem; font-weight:700; color:var(--teal-2); text-transform:uppercase; letter-spacing:0.05em;}
+  .step-results p{font-size:0.88rem; color:var(--ink-soft); margin-top:6px;}
+
+  /* ===== quem somos ===== */
+  .mvv{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .mvv-card{
+    background:var(--white); border-radius:var(--radius); padding:34px 28px;
+    border-top:3px solid var(--teal-2);
+  }
+  .mvv-card:nth-child(2){border-top-color:var(--brass);}
+  .mvv-card:nth-child(3){border-top-color:var(--navy);}
+  .mvv-card h3{font-size:1.15rem; margin-bottom:14px; color:var(--navy);}
+  .mvv-card p{color:var(--ink-soft); font-size:0.95rem;}
+  .approach{
+    margin-top:64px; background:var(--sky-light); border-radius:var(--radius);
+    padding:44px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;
+  }
+  .approach h3{color:var(--navy); font-size:1.3rem; margin-bottom:14px;}
+  .approach p{color:var(--ink-soft); font-size:0.96rem;}
+  .venn{display:flex; align-items:center; justify-content:center; gap:0;}
+  .venn .circ{
+    width:150px; height:150px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:0.85rem; color:var(--white);
+    text-align:center; padding:10px;
+  }
+  .venn .circ.a{background:rgba(31,94,107,0.85); margin-right:-32px;}
+  .venn .circ.b{background:rgba(11,27,60,0.9); z-index:1;}
+  .venn .circ.c{background:rgba(201,162,39,0.85); margin-left:-32px;}
+
+  /* ===== contato ===== */
+  .contact{
+    background:linear-gradient(160deg, var(--navy) 0%, #0a1730 100%);
+    color:var(--white);
+  }
+  .contact .section-head h2{color:var(--white);}
+  .contact .section-head p{color:rgba(255,255,255,0.72);}
+  .contact .section-head .eyebrow{color:var(--sky);}
+  .contact-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:stretch;
+  }
+  .contact-card{
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12);
+    border-radius:var(--radius); padding:34px; display:flex; flex-direction:column; gap:22px;
+  }
+  .contact-row{display:flex; align-items:center; gap:16px;}
+  .contact-row .icon{
+    width:44px; height:44px; border-radius:50%; background:rgba(201,162,39,0.15);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .contact-row a{font-weight:600; font-size:1rem;}
+  .contact-row a:hover{color:var(--sky);}
+  .contact-row span.label{display:block; font-size:0.78rem; color:rgba(255,255,255,0.55); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:2px;}
+  .cta-panel{
+    background:var(--brass); color:var(--navy); border-radius:var(--radius);
+    padding:34px; display:flex; flex-direction:column; justify-content:center; gap:16px;
+  }
+  .cta-panel h3{font-size:1.3rem;}
+  .cta-panel p{font-size:0.92rem; color:rgba(11,27,60,0.8);}
+  .cta-panel .btn-primary{background:var(--navy); color:var(--white); align-self:flex-start;}
+  .cta-panel .btn-primary:hover{box-shadow:0 10px 24px rgba(11,27,60,0.35);}
+
+  footer{
+    background:#081228; color:rgba(255,255,255,0.55);
+    padding:32px 0; font-size:0.85rem;
+  }
+  footer .container{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (max-width:860px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-visual{order:-1; margin-bottom:20px;}
+    .stat-chip{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .steps::before{display:none;}
+    .mvv{grid-template-columns:1fr;}
+    .approach{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .navlinks{
+      position:absolute; top:100%; left:0; right:0; background:var(--navy);
+      flex-direction:column; padding:20px 32px; gap:18px;
+      display:none;
+    }
+    .navlinks.open{display:flex;}
+    .navtoggle{display:block;}
+    section{padding:80px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home" class="brand">
+      <span class="mark" style="width:26px;height:26px;">
+        <svg viewBox="0 0 100 100" width="26" height="26">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#b3d0de" stroke-width="4"/>
+          <circle cx="50" cy="50" r="30" fill="none" stroke="#b3d0de" stroke-width="4"/>
+          <g class="needle">
+            <line x1="50" y1="8" x2="50" y2="28" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>
+            <line x1="50" y1="72" x2="50" y2="92" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <circle cx="50" cy="50" r="8" fill="#c9a227"/>
+        </svg>
+      </span>
+      Connected Vision
+    </a>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#quem-somos">Quem somos</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><a href="#contato" class="nav-cta">Agende uma conversa</a></li>
+    </ul>
+    <button class="navtoggle" id="navtoggle" aria-label="Abrir menu">☰</button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="grid-lines"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Consultoria de performance empresarial</span>
+      <h1>Sua empresa cresceu.<br>Agora é hora de <em>ganhar controle</em>.</h1>
+      <p class="lead">A Connected Vision organiza negócios que cresceram sem direção — conectando inteligência financeira, operacional e de dados para transformar faturamento em lucro real, previsível e sustentável.</p>
+      <div class="hero-actions">
+        <a href="#contato" class="btn btn-primary">Agende sua conversa</a>
+        <a href="#servicos" class="btn btn-ghost">Conheça o serviço</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="mark">
+        <svg viewBox="0 0 220 220" width="100%" height="100%">
+          <circle cx="110" cy="110" r="100" fill="none" stroke="rgba(179,208,222,0.5)" stroke-width="1.5"/>
+          <circle cx="110" cy="110" r="72" fill="none" stroke="rgba(179,208,222,0.6)" stroke-width="1.5"/>
+          <circle cx="110" cy="110" r="44" fill="none" stroke="rgba(179,208,222,0.8)" stroke-width="1.5"/>
+          <g class="needle">
+            <line x1="110" y1="10" x2="110" y2="60" stroke="#c9a227" stroke-width="4" stroke-linecap="round"/>
+            <line x1="110" y1="160" x2="110" y2="210" stroke="#c9a227" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <circle cx="110" cy="110" r="14" fill="#c9a227"/>
+        </svg>
+      </span>
+      <div class="stat-chip chip-1"><b>Financeiro</b>DRE, caixa, margem</div>
+      <div class="stat-chip chip-2"><b>Operação + Dados</b>Processos, KPIs, decisões</div>
+    </div>
+  </div>
+</section>
+
+<section class="light-bg" id="sobre">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="eyebrow">O que fazemos</span>
+        <h2 style="font-size:clamp(1.8rem,3vw,2.3rem); color:var(--navy); margin-bottom:20px;">Resolvemos os três problemas que travam o crescimento</h2>
+        <div class="pillars">
+          <div class="pillar">
+            <span class="num">01</span>
+            <div><h4>Falta de clareza financeira</h4><p>Você sabe quanto fatura, mas não sabe exatamente onde ganha e onde perde dinheiro.</p></div>
+          </div>
+          <div class="pillar">
+            <span class="num">02</span>
+            <div><h4>Falta de controle operacional</h4><p>Processos crescem no improviso, gerando gargalos, retrabalho e ineficiência.</p></div>
+          </div>
+          <div class="pillar">
+            <span class="num">03</span>
+            <div><h4>Falta de direção baseada em dados</h4><p>Decisões são tomadas por intuição, sem indicadores que sustentem o crescimento.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="quote-block">
+          <p>A Connected Vision organiza empresas que cresceram sem controle e transforma isso em lucro, previsibilidade e crescimento estruturado.</p>
+        </div>
+        <div style="margin-top:28px; display:flex; flex-direction:column; gap:16px;">
+          <div class="pillar" style="border-top:1px solid #e2e8ec;">
+            <span class="num" style="color:var(--teal-2);">→</span>
+            <div><h4>Lucro real</h4><p>Não apenas faturamento — margem e caixa sob controle.</p></div>
+          </div>
+          <div class="pillar">
+            <span class="num" style="color:var(--teal-2);">→</span>
+            <div><h4>Estrutura pronta para crescer</h4><p>Decisões baseadas em números, com rotina de gestão implantada.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Serviços</span>
+      <h2>As três etapas da nossa consultoria</h2>
+      <p>Um percurso estruturado — do diagnóstico à melhoria contínua — para transformar desorganização em performance.</p>
+    </div>
+    <div class="steps">
+
+      <div class="step-card reveal">
+        <div class="step-index">01</div>
+        <span class="tag">Diagnóstico</span>
+        <h3>Raio-X de Performance Empresarial</h3>
+        <p class="desc">Identifica com clareza os fatores que impactam os resultados, revelando onde há perda de dinheiro, ineficiência operacional e falta de direcionamento estratégico.</p>
+        <p class="scope-title">Escopo</p>
+        <ul>
+          <li>Análise financeira completa e margem real</li>
+          <li>Estrutura de custos e ponto de equilíbrio</li>
+          <li>Mapeamento de processos e gargalos</li>
+          <li>Avaliação da qualidade das decisões</li>
+        </ul>
+        <div class="step-results">
+          <span>Entregáveis</span>
+          <p>Relatório executivo consolidado e plano de ação com recomendações práticas.</p>
+        </div>
+      </div>
+
+      <div class="step-card reveal">
+        <div class="step-index">02</div>
+        <span class="tag">Implantação</span>
+        <h3>Estruturação de Gestão e Controle</h3>
+        <p class="desc">Transforma o diagnóstico em ações práticas: estrutura a empresa para operar com controle, previsibilidade e eficiência.</p>
+        <p class="scope-title">Escopo</p>
+        <ul>
+          <li>DRE gerencial e fluxo de caixa projetado</li>
+          <li>Definição de precificação</li>
+          <li>Dashboards e rotinas de acompanhamento</li>
+          <li>Redesenho de processos e treinamento de gestores</li>
+        </ul>
+        <div class="step-results">
+          <span>Resultados esperados</span>
+          <p>Controle financeiro efetivo e organização operacional como base para crescimento.</p>
+        </div>
+      </div>
+
+      <div class="step-card reveal">
+        <div class="step-index">03</div>
+        <span class="tag">Acompanhamento</span>
+        <h3>Gestão Contínua de Performance</h3>
+        <p class="desc">Garante que as melhorias implantadas sejam mantidas e evoluam, traduzindo-se em crescimento consistente e lucrativo.</p>
+        <p class="scope-title">Escopo</p>
+        <ul>
+          <li>Monitoramento contínuo de indicadores</li>
+          <li>Ajustes de precificação e otimização de processos</li>
+          <li>Suporte à decisão estratégica</li>
+          <li>Reuniões periódicas de alinhamento</li>
+        </ul>
+        <div class="step-results">
+          <span>Resultados esperados</span>
+          <p>Crescimento com controle e previsibilidade, e aumento consistente de lucratividade.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="light-bg" id="quem-somos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Quem somos</span>
+      <h2>Conectamos estratégia e operação</h2>
+      <p>A maioria das consultorias entende de estratégia, ou entende de operação. A Connected Vision conecta os dois.</p>
+    </div>
+
+    <div class="mvv">
+      <div class="mvv-card reveal">
+        <h3>Missão</h3>
+        <p>Transformar empresas desorganizadas em operações lucrativas, previsíveis e controladas. Não entregamos relatórios — organizamos negócios.</p>
+      </div>
+      <div class="mvv-card reveal">
+        <h3>Visão</h3>
+        <p>Ser reconhecida como a consultoria que empresários procuram quando querem sair do improviso e transformar crescimento em resultado sólido e duradouro.</p>
+      </div>
+      <div class="mvv-card reveal">
+        <h3>Valores</h3>
+        <p>Clareza acima de achismo, controle acima de improviso, e compromisso com resultado — implementamos, acompanhamos e cobramos o que prometemos.</p>
+      </div>
+    </div>
+
+    <div class="approach reveal">
+      <div class="venn">
+        <div class="circ a">Financeiro</div>
+        <div class="circ b">Connected Vision</div>
+        <div class="circ c">Operação &amp; Dados</div>
+      </div>
+      <div>
+        <h3>Nossa abordagem</h3>
+        <p>Atuamos na interseção entre financeiro, operação e dados, unindo inteligência financeira (FP&amp;A, margem, caixa, precificação) e inteligência operacional (processos, KPIs, automação). Não apenas analisamos — implementamos, acompanhamos e cobramos resultado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Contato</span>
+      <h2>Recupere o controle do seu negócio</h2>
+      <p>Fale com a Connected Vision e entenda como estruturar sua empresa para crescer com previsibilidade.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-row">
+          <span class="icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </span>
+          <div>
+            <span class="label">Instagram</span>
+            <a href="https://www.instagram.com/connected_vision.c" target="_blank" rel="noopener">@connected_vision.c</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg>
+          </span>
+          <div>
+            <span class="label">Site</span>
+            <a href="#home">connectedvision.com.br</a>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.6); font-size:0.85rem; margin-top:8px;">Atuação nacional, com atendimento consultivo e acompanhamento próximo em cada etapa.</p>
+      </div>
+
+      <div class="cta-panel reveal">
+        <h3>Pronto para organizar seu negócio?</h3>
+        <p>Agende uma conversa inicial e descubra por onde começar o diagnóstico da sua empresa.</p>
+        <a href="https://www.instagram.com/connected_vision.c" target="_blank" rel="noopener" class="btn btn-primary">Agende sua conversa hoje</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>© 2026 Connected Vision. Todos os direitos reservados.</span>
+    <span>Controle + Clareza + Crescimento sustentável</span>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navtoggle');
+  const links = document.getElementById('navlinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
